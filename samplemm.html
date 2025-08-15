@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Left and Right Sidebar Layout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh; /* Full height */
+    }
+
+    .sidebar-left, .sidebar-right {
+      width: 200px;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+
+    .sidebar-left {
+      background-color: #dcefff;
+    }
+
+    .sidebar-right {
+      background-color: #ffdcdc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+
+    <div class="main-content">
+      <h2>Main Content</h2>
+      <p>This is where your main content will go.</p>
+    </div>
+
+    <div class="sidebar-right">
+      <h3>Right Sidebar</h3>
+      <p>Widgets or ads here</p>
+    </div>
+  </div>
+
+</body>
+</html>

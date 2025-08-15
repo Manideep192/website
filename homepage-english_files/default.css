@@ -1,0 +1,79 @@
+/* Layout */
+
+body {color: #333; background: #fff; line-height: 1.4; font-size: 62.5%; /* Resets 1em to 10px */}
+
+
+
+/* Globals */
+
+h1, h2, h3, h4, h5, h6 {font-weight: bold;}
+
+a, a:link, a:visited {text-decoration: none;}
+
+blockquote {margin: 5px 20px; padding: 5px;}
+
+blockquote p, code {padding: 10px 20px; display: block;}
+
+code {display: block; margin: 5px 20px;}
+
+:focus {-moz-outline-style: none; outline: 1px #999 dotted;}
+
+div:focus, input:focus, span:focus, a:focus, textarea:focus { outline: none; }
+
+input {margin: 2px 3px 3px 3px; vertical-align: middle;}
+
+input[type=submit] { margin: 2px 3px 3px 0; }
+
+p { margin: 0 0 15px 0;}
+
+
+
+/* Wordpress */
+
+.entry p {margin: 0 0 10px 0; }
+
+.entry ul {padding-left: 20px; list-style-type: square;}
+
+.entry ol {padding-left: 25px; list-style-type: decimal;}
+
+.entry h1, .entry h2, .entry h3, .entry h4, .entry h5, .entry h6 {font-weight: bold; margin: 5px 0;}
+
+acronym, abbr, span.caps {font-size: 0.9em; letter-spacing: .07em; cursor: help; border-bottom: 1px dashed #666;}
+
+.endline {clear: both;}
+
+
+
+/* Clear Fix */ 
+
+.clearfix:after {content: "."; display: block; height: 0; clear: both; visibility: hidden;}
+
+.clearfix {display: inline-block;}
+
+/* Hide from IE Mac \*/ 
+
+.clearfix {display: block;}
+
+/* End hide from IE Mac */ 
+
+/* end of clearfix */
+/*
+     FILE ARCHIVED ON 18:11:55 Mar 10, 2022 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 10:59:42 Jul 09, 2025.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.573
+  exclusion.robots: 0.027
+  exclusion.robots.policy: 0.015
+  esindex: 0.012
+  cdx.remote: 4.512
+  LoadShardBlock: 513.251 (3)
+  PetaboxLoader3.resolve: 752.314 (5)
+  PetaboxLoader3.datanode: 589.479 (5)
+  load_resource: 904.783 (2)
+*/

@@ -1,0 +1,97 @@
+var _____WB$wombat$assign$function_____ = function(name) {return (self._wb_wombat && self._wb_wombat.local_init && self._wb_wombat.local_init(name)) || self[name]; };
+if (!self.__WB_pmw) { self.__WB_pmw = function(obj) { this.__WB_source = obj; return this; } }
+{
+  let window = _____WB$wombat$assign$function_____("window");
+  let self = _____WB$wombat$assign$function_____("self");
+  let document = _____WB$wombat$assign$function_____("document");
+  let location = _____WB$wombat$assign$function_____("location");
+  let top = _____WB$wombat$assign$function_____("top");
+  let parent = _____WB$wombat$assign$function_____("parent");
+  let frames = _____WB$wombat$assign$function_____("frames");
+  let opener = _____WB$wombat$assign$function_____("opener");
+
+var $jQ = jQuery.noConflict();
+
+
+
+
+
+// Fade Hover Effect
+
+$jQ(function() {
+
+	$jQ(".post_thumbnail").hover(function() {
+
+		$jQ(this).stop().animate({
+
+			opacity: "0.6",
+
+		},150);
+
+	},function() {
+
+		$jQ(this).stop().animate({
+
+			opacity: "1",
+
+		},150);
+
+	});
+
+});
+
+
+
+
+
+// Flickr Fade Animation
+
+$jQ(function() {
+
+	$jQ(".flickr_badge_wrapper img").hover(function() {
+
+		$jQ(".flickr_badge_wrapper img").stop().animate({
+
+			opacity: "0.2",
+
+		});
+
+		$jQ(this).stop().animate({
+
+			opacity: "1",
+
+		});
+
+	},function() {
+
+		$jQ(".flickr_badge_wrapper img").stop().animate({
+
+			opacity: "1",
+
+		});
+
+	});
+
+});
+
+}
+/*
+     FILE ARCHIVED ON 19:30:16 Apr 16, 2022 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 10:59:44 Jul 09, 2025.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.601
+  exclusion.robots: 0.028
+  exclusion.robots.policy: 0.017
+  esindex: 0.012
+  cdx.remote: 5.639
+  LoadShardBlock: 233.452 (3)
+  PetaboxLoader3.datanode: 301.313 (5)
+  PetaboxLoader3.resolve: 529.596 (3)
+  load_resource: 675.054 (2)
+*/

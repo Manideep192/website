@@ -1,0 +1,24 @@
+/*=================================*//* Nivo Slider Demo/* November 2010/* By: Gilbert Pellegrom/* http://dev7studios.com/*=================================*//*====================*//*=== Reset Styles ===*//*====================*/html, body, div, span, applet, object, iframe,h1, h2, h3, h4, h5, h6, p, blockquote, pre,a, abbr, acronym, address, big, cite, code,del, dfn, em, font, img, ins, kbd, q, s, samp,small, strike, strong, sub, sup, tt, var,dl, dt, dd, ol, ul, li,fieldset, form, label, legend,table, caption, tbody, tfoot, thead, tr, th, td {	margin:0;	padding:0;	border:0;	outline:0;	font-weight:inherit;	font-style:inherit;	font-size:100%;	font-family:inherit;	vertical-align:baseline;}table {	border-collapse:separate;	border-spacing:0;}caption, th, td {	text-align:left;	font-weight:normal;}blockquote:before, blockquote:after,q:before, q:after {	content:"";}blockquote, q {	quotes:"" "";}/* HTML5 tags */header, section, footer,aside, nav, article, figure {	display: block;}/*===================*//*=== Main Styles ===*//*===================*/body {	font:12px/1.6 Arial, Helvetica, sans-serif;}.slider-wrapper a, .slider-wrapper a:visited {	color:blue;	text-decoration:none;}.slider-wrapper a:hover, .slider-wrapper a:active {	color:#000;	text-decoration:none;}.slider-wrapper {	width: 918px;	height: 350px;	margin: 0 auto;	position:relative;	clear: both;	background: url(/web/20220320085331im_/http://www.saintkasturi.com/wp-content/themes/endearing/gallery/gallery_bg.jpg) no-repeat;}.slider-wrapper #slider {    margin: 0;	float: left;    width:918px; /* Make sure your images are the same size */    height:350px; /* Make sure your images are the same size */}.slider-wrapper .nivo-controlNav {	position: absolute;	left:375px;	bottom:10px;    margin-left:26px; /* Tweak this to center bullets */}.slider-wrapper .nivo-controlNav a {	display:block;	width:22px;	height:22px;	background:url(/web/20220320085331im_/http://www.saintkasturi.com/wp-content/themes/endearing/gallery/bullets.png) no-repeat;	text-indent:-9999px;	border:0;	margin-right:3px;	float:left;}.slider-wrapper .nivo-controlNav a.active {	background-position:0 -29px;}.slider-wrapper .nivo-directionNav a {	display:block;	width:35px;	height:52px;	background:url(/web/20220320085331im_/http://www.saintkasturi.com/wp-content/themes/endearing/gallery/arrows.png) no-repeat;	text-indent:-9999px;	border:0;}.slider-wrapper a.nivo-nextNav {	background-position:-65px 0;	right:0px;}.slider-wrapper a.nivo-prevNav {	left:0px;}.slider-wrapper .nivo-caption {    font-family: Helvetica, Arial, sans-serif;}.slider-wrapper .nivo-caption a {    color:#ff6;}.slider-wrapper .nivo-caption a:hover {    color:#fc0;}/* The slices and boxes in the Slider */.nivo-slice {	display:block;	position:absolute;	z-index:5;	height:100%;}.nivo-box {	display:block;	position:absolute;	z-index:5;}/* Caption styles 
+.nivo-caption {	position:absolute;	left:145px;	top:183px;	color:#f4f5f6;	width:627px;	height: 114px;	z-index:8;	overflow: hidden;	background: #000;	-moz-border-radius: 10px;	-khtml-border-radius: 10px;	-webkit-border-radius: 10px;	border-radius: 10px;*/
+.nivo-caption {	position:absolute;	left:205px;	top:233px;	color:#ffffff;	width:500px;	height: 80px;	z-index:8;	overflow: hidden;	background: #6E6E6E;	-moz-border-radius: 10px;	-khtml-border-radius: 10px;	-webkit-border-radius: 10px;	border-radius: 10px;}.nivo-caption p {	padding:10px;	margin:0;	line-height: 20px;}
+.nivo-caption span.title {	font-size: 18px;	line-height: 22px;	display: block;	padding-bottom: 5px;	font-family: Georgia, "Times New Roman", Times, serif;}.nivo-caption span.title a {	color: #f4f5f6;}.nivo-caption span.title a:hover {	color: #fc0;}.nivo-caption a {	display:inline !important;}.nivo-html-caption {    display:none;}/* Direction nav styles (e.g. Next & Prev) */.nivo-directionNav a {	position:absolute;	top:45%;	z-index:9;	cursor:pointer;}.nivo-prevNav {	left:0px;}.nivo-nextNav {	right:0px;}/* Control nav styles (e.g. 1,2,3...) */.nivo-controlNav a {	position:relative;	z-index:9;	cursor:pointer;}.nivo-controlNav a.active {	font-weight:bold;}
+/*
+     FILE ARCHIVED ON 08:53:31 Mar 20, 2022 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 09:28:08 Jul 14, 2025.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.792
+  exclusion.robots: 0.044
+  exclusion.robots.policy: 0.027
+  esindex: 0.014
+  cdx.remote: 11.924
+  LoadShardBlock: 124.653 (3)
+  PetaboxLoader3.datanode: 180.198 (5)
+  load_resource: 532.824 (2)
+  PetaboxLoader3.resolve: 393.181 (2)
+*/

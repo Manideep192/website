@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery View</title>
+  <style>
+    body { background: #111; color: #fff; font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    .gallery-container { max-width: 600px; margin: 20px auto; background: #222; border-radius: 10px; padding: 20px; }
+    .gallery-image { width: 100%; height: auto; border-radius: 10px; }
+    .caption { margin-top: 10px; font-size: 16px; color: #ccc; }
+    .view-link { display: block; margin-top: 10px; color: #00d1ff; text-decoration: none; }
+    .view-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h2 id="galleryTitle">Loading...</h2>
+  <div class="gallery-container">
+    <img id="galleryImage" class="gallery-image" src="" alt="Slideshow Image">
+    <div id="caption" class="caption"></div>
+    <a id="fullLink" class="view-link" href="#" target="_blank">🔍 View Full Image</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const galleryId = params.get('gallery');
+    const galleryTitle = document.getElementById("galleryTitle");
+    const galleryImage = document.getElementById("galleryImage");
+    const caption = document.getElementById("caption");
+    const fullLink = document.getElementById("fullLink");
+
+    const galleries = {
+      "1": {
+        title: "Babuji Birthday Celebrations - 2019",
+        thumbs: ["shortimage-gallery1/thumb1.jpg", "shortimage-gallery1/thumb2.jpg", "shortimage-gallery1/thumb3.jpg", "shortimage-gallery1/thumb4.jpg", "shortimage-gallery1/thumb5.jpg", "shortimage-gallery1/thumb6.jpg", "shortimage-gallery1/thumb7.jpg", "shortimage-gallery1/thumb8.jpg", "shortimage-gallery1/thumb9.jpg", "shortimage-gallery1/thumb10.jpg"],
+        fulls: ["bigimage-gallery1/full1.jpg", "bigimage-gallery1/full2.jpg", "bigimage-gallery1/full3.jpg", "bigimage-gallery1/full4.jpg", "bigimage-gallery1/full5.jpg", "bigimage-gallery1/full6.jpg", "bigimage-gallery1/full7.jpg", "bigimage-gallery1/full8.jpg", "bigimage-gallery1/full9.jpg", "bigimage-gallery1/full10.jpg"],
+        captions: ["1. During function", "2. During function", "3. During function", "4. Satsang", "5. During function", "6. During function", "7. During function", "8. During function", "9. During function", "10. During function"]
+      },
+      "2": {
+        title: "Founders Day Celebrations-2018",
+        thumbs: ["shortimage-gallery2/thumb1.jpg", "shortimage-gallery2/thumb2.jpg", "shortimage-gallery2/thumb3.jpg", "shortimage-gallery2/thumb4.jpg", "shortimage-gallery2/thumb5.jpg", "shortimage-gallery2/thumb6.jpg", "shortimage-gallery2/thumb7.jpg", "shortimage-gallery2/thumb8.jpg", "shortimage-gallery2/thumb9.jpg", "shortimage-gallery2/thumb10.jpg", "shortimage-gallery2/thumb11.jpg", "shortimage-gallery2/thumb12.jpg", "shortimage-gallery2/thumb13.jpg", "shortimage-gallery2/thumb14.jpg", "shortimage-gallery2/thumb15.jpg", "shortimage-gallery2/thumb16.jpg"],
+        fulls: ["bigimage-gallery2/full1.jpg", "bigimage-gallery2/full2.jpg", "bigimage-gallery2/full3.jpg", "bigimage-gallery2/full4.jpg", "bigimage-gallery2/full5.jpg", "bigimage-gallery2/full6.jpg", "bigimage-gallery2/full7.jpg", "bigimage-gallery2/full8.jpg", "bigimage-gallery2/full9.jpg", "bigimage-gallery2/full10.jpg", "bigimage-gallery2/full11.jpg", "bigimage-gallery2/full12.jpg", "bigimage-gallery2/full13.jpg", "bigimage-gallery2/full14.jpg", "bigimage-gallery2/full15.jpg", "bigimage-gallery2/full16.jpg"],
+        captions: ["Satsang", "Satsang", "Satsang", "Satsang", "Satsang", "Satsang", "Satsang" ,"During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Satsang"]
+       
+      }
+      ,
+
+      "3": {
+        title: "Babuji Birthday Celebrations - 2018",
+        thumbs: ["shortimage-gallery3/thumb1.jpg", "shortimage-gallery3/thumb2.jpg", "shortimage-gallery3/thumb3.jpg", "shortimage-gallery3/thumb4.jpg", "shortimage-gallery3/thumb5.jpg", "shortimage-gallery3/thumb6.jpg", "shortimage-gallery3/thumb7.jpg", "shortimage-gallery3/thumb8.jpg", "shortimage-gallery3/thumb9.jpg", "shortimage-gallery3/thumb10.jpg", "shortimage-gallery3/thumb11.jpg", "shortimage-gallery3/thumb12.jpg", "shortimage-gallery3/thumb13.jpg", "shortimage-gallery3/thumb14.jpg", "shortimage-gallery3/thumb15.jpg", "shortimage-gallery3/thumb16.jpg", "shortimage-gallery3/thumb17.jpg", "shortimage-gallery3/thumb18.jpg", "shortimage-gallery3/thumb19.jpg", "shortimage-gallery3/thumb20.jpg", "shortimage-gallery3/thumb21.jpg", "shortimage-gallery3/thumb22.jpg"],
+        fulls: ["bigimage-gallery3/full1.jpg", "bigimage-gallery3/full2.jpg", "bigimage-gallery3/full3.jpg", "bigimage-gallery3/full4.jpg", "bigimage-gallery3/full5.jpg", "bigimage-gallery3/full6.jpg", "bigimage-gallery3/full7.jpg", "bigimage-gallery3/full8.jpg", "bigimage-gallery3/full9.jpg", "bigimage-gallery3/full10.jpg", "bigimage-gallery3/full11.jpg", "bigimage-gallery3/full12.jpg", "bigimage-gallery3/full13.jpg", "bigimage-gallery3/full14.jpg", "bigimage-gallery3/full15.jpg", "bigimage-gallery3/full16.jpg", "bigimage-gallery3/full17.jpg", "bigimage-galler3/full18.jpg", "bigimage-gallery3/full19.jpg", "bigimage-gallery3/full20.jpg", "bigimage-gallery3/full21.jpg", "bigimage-gallery3/full22.jpg"],
+        captions: ["Gallery Cover","Function Start", "1.Satsang", "2.Satsang", "3.Satsang", "4.Satsang", "5.Satsang","1.During Function", "6.Satsang" ,"2.During Function","3.During Function","4.During Function","5.During Function","6.During Function","7.During Function","8.During Function","9.During Function","10.During Satsang","11.During Satsang","12.During Satsang","13.During Satsang","14.During Satsang"]
+       
+      }
+
+       ,
+
+      "4": {
+        title: "Babuji Birthday Celebrations - 2017",
+        thumbs: ["shortimage-gallery4/thumb1.jpg", "shortimage-gallery4/thumb2.jpg", "shortimage-gallery4/thumb3.jpg", "shortimage-gallery4/thumb4.jpg", "shortimage-gallery4/thumb5.jpg", "shortimage-gallery4/thumb6.jpg", "shortimage-gallery4/thumb7.jpg", "shortimage-gallery4/thumb8.jpg", "shortimage-gallery4/thumb9.jpg", "shortimage-gallery4/thumb10.jpg", "shortimage-gallery4/thumb11.jpg", "shortimage-gallery4/thumb12.jpg", "shortimage-gallery4/thumb13.jpg"],
+        fulls: ["bigimage-gallery4/full1.jpg", "bigimage-gallery4/full2.jpg", "bigimage-gallery4/full3.jpg", "bigimage-gallery4/full4.jpg", "bigimage-gallery4/full5.jpg", "bigimage-gallery4/full6.jpg", "bigimage-gallery4/full7.jpg", "bigimage-gallery4/full8.jpg", "bigimage-gallery4/full9.jpg", "bigimage-gallery4/full10.jpg", "bigimage-gallery4/full11.jpg", "bigimage-gallery4/full12.jpg", "bigimage-gallery4/full13.jpg"],
+        captions: ["1.Satsang", "2.Satsang", "1.During Function","3.Satsang", "4.Satsang","2.During Function","3.During Function","4.During Function","5.During Function","6.During Function","7.During Function","8.During Function","9.During Function",]
+       
+      }
+
+  
+
+      ,
+
+      "5": {
+        title: "Basanth Birthday Celebrations, - 2013",
+        thumbs: ["shortimage-gallery5/thumb1.jpg", "shortimage-gallery5/thumb2.jpg", "shortimage-gallery5/thumb3.jpg", "shortimage-gallery5/thumb4.jpg", "shortimage-gallery5/thumb5.jpg","shortimage-gallery5/thumb6.jpg", "shortimage-gallery5/thumb7.jpg", "shortimage-gallery5/thumb8.jpg", "shortimage-gallery5/thumb9.jpg", "shortimage-gallery5/thumb10.jpg","shortimage-gallery5/thumb11.jpg", "shortimage-gallery5/thumb12.jpg", "shortimage-gallery5/thumb13.jpg", "shortimage-gallery5/thumb14.jpg", "shortimage-gallery5/thumb15.jpg","shortimage-gallery5/thumb16.jpg", "shortimage-gallery5/thumb16.jpg", "shortimage-gallery5/thumb18.jpg", "shortimage-gallery5/thumb19.jpg", "shortimage-gallery5/thumb20.jpg","shortimage-gallery5/thumb21.jpg", "shortimage-gallery5/thumb22.jpg", "shortimage-gallery5/thumb23.jpg", "shortimage-gallery5/thumb24.jpg", "shortimage-gallery5/thumb25.jpg","shortimage-gallery5/thumb26.jpg", "shortimage-gallery5/thumb27.jpg", "shortimage-gallery5/thumb28.jpg", "shortimage-gallery5/thumb29.jpg", "shortimage-gallery5/thumb30.jpg","shortimage-gallery5/thumb31.jpg", "shortimage-gallery5/thumb32.jpg", "shortimage-gallery5/thumb33.jpg", "shortimage-gallery5/thumb34.jpg", "shortimage-gallery5/thumb35.jpg","shortimage-gallery5/thumb36.jpg", "shortimage-gallery5/thumb37.jpg", "shortimage-gallery5/thumb38.jpg", "shortimage-gallery5/thumb39.jpg", "shortimage-gallery5/thumb40.jpg","shortimage-gallery5/thumb41.jpg", "shortimage-gallery5/thumb42.jpg", "shortimage-gallery5/thumb43.jpg", "shortimage-gallery5/thumb44.jpg", "shortimage-gallery5/thumb45.jpg","shortimage-gallery5/thumb46.jpg", "shortimage-gallery5/thumb47.jpg", "shortimage-gallery5/thumb48.jpg", "shortimage-gallery5/thumb49.jpg", "shortimage-gallery5/thumb50.jpg", "shortimage-gallery5/thumb51.jpg", "shortimage-gallery5/thumb52.jpg", "shortimage-gallery5/thumb53.jpg"],
+        fulls: ["bigimage-gallery5/full1.jpg", "bigimage-gallery5/full2.jpg", "bigimage-gallery5/full3.jpg", "bigimage-gallery5/full4.jpg", "bigimage-gallery5/full5.jpg","bigimage-gallery5/full6.jpg", "bigimage-gallery5/full7.jpg", "bigimage-gallery5/full8.jpg", "bigimage-gallery5/full9.jpg", "bigimage-gallery5/full10.jpg","bigimage-gallery5/full11.jpg", "bigimage-gallery5/full12.jpg", "bigimage-gallery5/full13.jpg", "bigimage-gallery5/full14.jpg", "bigimage-gallery5/full15.jpg","bigimage-gallery5/full16.jpg", "bigimage-gallery5/full17.jpg", "bigimage-gallery5/full18.jpg", "bigimage-gallery5/full19.jpg", "bigimage-gallery5/full20.jpg","bigimage-gallery5/full21.jpg", "bigimage-gallery5/full22.jpg", "bigimage-gallery5/full23.jpg", "bigimage-gallery5/full24.jpg", "bigimage-gallery5/full25.jpg","bigimage-gallery5/full26.jpg", "bigimage-gallery5/full27.jpg", "bigimage-gallery5/full28.jpg", "bigimage-gallery5/full29.jpg", "bigimage-gallery5/full30.jpg","bigimage-gallery5/full31.jpg", "bigimage-gallery5/full32.jpg", "bigimage-gallery5/full33.jpg", "bigimage-gallery5/full34.jpg", "bigimage-gallery5/full35.jpg","bigimage-gallery5/full36.jpg", "bigimage-gallery5/full37.jpg", "bigimage-gallery5/full38.jpg", "bigimage-gallery5/full39.jpg", "bigimage-gallery5/full40.jpg","bigimage-gallery5/full41.jpg", "bigimage-gallery5/full42.jpg", "bigimage-gallery5/full43.jpg", "bigimage-gallery5/full44.jpg", "bigimage-gallery5/full45.jpg","bigimage-gallery5/full46.jpg", "bigimage-gallery5/full47.jpg", "bigimage-gallery5/full48.jpg", "bigimage-gallery5/full49.jpg", "bigimage-gallery5/full50.jpg","bigimage-gallery5/full51.jpg", "bigimage-gallery5/full52.jpg", "bigimage-gallery5/full53.jpg", "bigimage-gallery5/full54.jpg", "bigimage-gallery5/full55.jpg"],
+        captions: ["Poster","Welcome","1.During Function","2.During Function","Geet","Geet","3.During Function","4.During Function","Geet","5.During Function","6.During Function","7.During Function","Prayer","8.During Function","Geet","9.During Function","10.During Function","11.During Function","12.During Function","13.During Function",,"Satsang","Satsang","Satsang","14.During Function","Lunch","15.During Function","16.During Function","17.During Function",,"18.During Function","19.During Function","20.During Function",,"21.During Function","22.During Function","23.During Function","Lunch","Lunch","Lunch","Lunch","Lunch","Book-stall",,"24.During Function","25.During Function","26.During Function","27.During Function","28.During Function",]
+       
+      }
+
+      ,
+
+      "6": {
+        title: "Founder’s Day and Saint Kasturi Birthday Celebrations - 2012",
+        thumbs: ["shortimage-gallery6/thumb1.jpg", "shortimage-gallery6/thumb2.jpg", "shortimage-gallery6/thumb3.jpg", "shortimage-gallery6/thumb4.jpg", "shortimage-gallery6/thumb5.jpg","shortimage-gallery6/thumb6.jpg","shortimage-gallery6/thumb7.jpg","shortimage-gallery6/thumb8.jpg"],
+        fulls: ["bigimage-gallery6/full1.jpg", "bigimage-gallery6/full2.jpg", "bigimage-gallery6/full3.jpg", "bigimage-gallery6/full4.jpg","bigimage-gallery6/full5.jpg","bigimage-gallery6/full6.jpg","bigimage-gallery6/full7.jpg","bigimage-gallery6/full8.jpg"],
+        captions: ["Poster","Welcome","1.During Function","2.During Function","3.During Function","4.During Function","5.During Function","6.During Function"]
+       
+      }
+
+      ,
+
+      "7": {
+        title: "Saint Kasturi Birthday Celebrations - 2014",
+        thumbs: ["shortimage-gallery7/01-Welcome-Banner.jpg", "shortimage-gallery7/01a-Sister-B-Day-Badge.jpg", "shortimage-gallery7/03-Book-Stall.jpg", "shortimage-gallery7/04-Function-Hall.jpg", "shortimage-gallery7/05-Lalaji-Babuji-Kasturiji.jpg", "shortimage-gallery7/07-Satsang1.jpg", "shortimage-gallery7/08-Satsang.jpg", "shortimage-gallery7/10-Satsang.jpg", "shortimage-gallery7/10a-Satsang.jpg", "shortimage-gallery7/10b-Satsang.jpg", "shortimage-gallery7/10c-Satsang.jpg", "shortimage-gallery7/11-Offering-Prasad.jpg", "shortimage-gallery7/12-Offering-Prasad.jpg", "shortimage-gallery7/15-During-Function.jpg", "shortimage-gallery7/16-During-Function.jpg", "shortimage-gallery7/18-During-Function.jpg", "shortimage-gallery7/19-During-Function.jpg", "shortimage-gallery7/22-During-Function.jpg", "shortimage-gallery7/24-During-Function.jpg", "shortimage-gallery7/25-During-Function.jpg", "shortimage-gallery7/26-During-Function1.jpg", "shortimage-gallery7/28-During-Function.jpg", "shortimage-gallery7/29-During-Function.jpg", "shortimage-gallery7/30-During-Function1.jpg", "shortimage-gallery7/31-During-Function.jpg", "shortimage-gallery7/32-Event.jpg", "shortimage-gallery7/33-Event.jpg", "shortimage-gallery7/34-Event1.jpg", "shortimage-gallery7/35-Event.jpg", "shortimage-gallery7/36-Event.jpg", "shortimage-gallery7/37-Event.jpg"],
+        fulls: ["bigimage-gallery7/01-Welcome-Banner.jpg", "bigimage-gallery7/01a-Sister-B-Day-Badge.jpg", "bigimage-gallery7/03-Book-Stall.jpg", "bigimage-gallery7/04-Function-Hall.jpg", "bigimage-gallery7/05-Lalaji-Babuji-Kasturiji.jpg", "bigimage-gallery7/07-Satsang1.jpg", "bigimage-gallery7/08-Satsang.jpg", "bigimage-gallery7/10-Satsang.jpg", "bigimage-gallery7/10a-Satsang.jpg", "bigimage-gallery7/10b-Satsang.jpg", "bigimage-gallery7/10c-Satsang.jpg", "bigimage-gallery7/11-Offering-Prasad.jpg", "bigimage-gallery7/12-Offering-Prasad.jpg", "bigimage-gallery7/15-During-Function.jpg", "bigimage-gallery7/16-During-Function.jpg", "bigimage-gallery7/18-During-Function.jpg", "bigimage-gallery7/19-During-Function.jpg", "bigimage-gallery7/22-During-Function.jpg", "bigimage-gallery7/24-During-Function.jpg", "bigimage-gallery7/25-During-Function.jpg", "bigimage-gallery7/26-During-Function1.jpg", "bigimage-gallery7/28-During-Function.jpg", "bigimage-gallery7/29-During-Function.jpg", "bigimage-gallery7/30-During-Function1.jpg", "bigimage-gallery7/31-During-Function.jpg", "bigimage-gallery7/32-Event.jpg", "bigimage-gallery7/33-Event.jpg", "bigimage-gallery7/34-Event1.jpg", "bigimage-gallery7/35-Event.jpg", "bigimage-gallery7/36-Event.jpg", "bigimage-gallery7/37-Event.jpg"],
+        captions: ["Welcome Banner", "Event Badge", "Book Stall", "Function Hall", "Lalaji - Babuji - Kasturiji", "Satsang", "Satsang", "Satsang", "Satsang", "Satsang", "Offering Prasad", "Offering Prasad", "During Function", "During Function", "Satsang", "During Function", "During Function", "During Function", "Event", "Event", "Event", "During Function", "Event", "Event", "Event", "Event", "During Function", "During Function", "During Function", "During Function", "During Function", "During Function", "During Function", "During Function"
+]
+       
+      }
+       ,
+
+      "8": {
+        title: "Babuji Birthday Celebrations - 2015",
+        thumbs: ["shortimage-gallery8/thumbab.jpg", "shortimage-gallery8/thumb2.jpg", "shortimage-gallery8/thumb3.jpg", "shortimage-gallery8/thumb4.jpg", "shortimage-gallery8/thumb5.jpg","shortimage-gallery8/thumb6.jpg","shortimage-gallery8/thumb8.jpg", "shortimage-gallery8/thumb8.jpg", "shortimage-gallery8/thumb9.jpg", "shortimage-gallery8/thumb10.jpg", "shortimage-gallery8/thumb11.jpg","shortimage-gallery8/thumb12.jpg","shortimage-gallery8/thumb13.jpg", "shortimage-gallery8/thumb14.jpg", "shortimage-gallery8/thumb15.jpg", "shortimage-gallery8/thumb16.jpg", "shortimage-gallery8/thumb18.jpg","shortimage-gallery8/thumb18.jpg","shortimage-gallery8/thumb19.jpg", "shortimage-gallery8/thumb20.jpg", "shortimage-gallery8/thumb21.jpg", "shortimage-gallery8/thumb22.jpg", "shortimage-gallery8/thumb23.jpg","shortimage-gallery8/thumb24.jpg","shortimage-gallery8/thumb25.jpg", "shortimage-gallery8/thumb26.jpg", "shortimage-gallery8/thumb28.jpg", "shortimage-gallery8/thumb28.jpg", "shortimage-gallery8/thumb29.jpg","shortimage-gallery8/thumb30.jpg","shortimage-gallery8/thumb31.jpg", "shortimage-gallery8/thumb32.jpg", "shortimage-gallery8/thumb33.jpg", "shortimage-gallery8/thumb34.jpg", "shortimage-gallery8/thumb35.jpg","shortimage-gallery8/thumb36.jpg","shortimage-gallery8/thumb38.jpg", "shortimage-gallery8/thumb38.jpg", "shortimage-gallery8/thumb39.jpg", "shortimage-gallery8/thumb40.jpg", "shortimage-gallery8/thumb41.jpg","shortimage-gallery8/thumb42.jpg","shortimage-gallery8/thumb43.jpg"],
+        fulls: ["bigimage-gallery8/full1.jpg", "bigimage-gallery8/full2.jpg", "bigimage-gallery8/full3.jpg", "bigimage-gallery8/full4.jpg", "bigimage-gallery8/full5.jpg","bigimage-gallery8/full6.jpg","bigimage-gallery8/full8.jpg", "bigimage-gallery8/full8.jpg", "bigimage-gallery8/full9.jpg", "bigimage-gallery8/full10.jpg", "bigimage-gallery8/full11.jpg","bigimage-gallery8/full2.jpg","bigimage-gallery8/full13.jpg", "bigimage-gallery8/full14.jpg", "bigimage-gallery8/full15.jpg", "bigimage-gallery8/full15.jpg", "bigimage-gallery8/full16.jpg","bigimage-gallery8/full18.jpg","bigimage-gallery8/full18.jpg", "bigimage-gallery8/full19.jpg", "bigimage-gallery8/full20.jpg", "bigimage-gallery8/full21.jpg", "bigimage-gallery8/full22.jpg","bigimage-gallery8/full23.jpg","bigimage-gallery8/full24.jpg", "bigimage-gallery8/full25.jpg", "bigimage-gallery8/full28.jpg", "bigimage-gallery8/full28.jpg", "bigimage-gallery8/full29.jpg","bigimage-gallery8/full30.jpg","bigimage-gallery8/full31.jpg", "bigimage-gallery8/full32.jpg", "bigimage-gallery8/full33.jpg", "bigimage-gallery8/full34.jpg", "bigimage-gallery8/full35.jpg","bigimage-gallery8/full36.jpg","bigimage-gallery8/full38.jpg", "bigimage-gallery8/full38.jpg", "bigimage-gallery8/full39.jpg", "bigimage-gallery8/full40.jpg", "bigimage-gallery8/full41.jpg","bigimage-gallery8/full42.jpg","bigimage-gallery8/full43.jpg"],
+        captions: ["Poster","Welcome","Programme","1.During Function","2.During Function","3.During Function","4.During Function","5.During Function","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","6.During Function","7.During Function","8.During Function","9.During Function","10.During Function","11.During Function","12.During Function","13.During Function","14.During Function","15.During Function","16.During Function","17.During Function","18.During Function","19.During Function","20.During Function","21.During Function","22.During Function","23.During Function","24.During Function","25.During Function","26.During Function","27.During Function","28.During Function","29.During Function","30.During Function","31.During Function"]
+       
+      }
+
+      ,
+
+      "9": {
+        title: "Babuji Birthday Celebrations - 2014",
+        thumbs: ["shortimage-gallery9/1.Babuji-Birthday.jpg", "shortimage-gallery9/2.Programme.jpg", "shortimage-gallery9/3.Lalaji-Babuji-Kasturiji.jpg", "shortimage-gallery9/4.Satsang.jpg", "shortimage-gallery9/5.Satsang.jpg","shortimage-gallery9/6.Satsang.jpg","shortimage-gallery9/7.Satsang.jpg", "shortimage-gallery9/8.Satsang.jpg", "shortimage-gallery9/9.Satsang.jpg", "shortimage-gallery9/10.Satsang_bp2014.jpg", "shortimage-gallery9/11.Satsang.jpg","shortimage-gallery9/12.Bahenji-Message-on-Sahaj-Marg-Birday-Begins.jpg","shortimage-gallery9/13.Bade-Bhayya-Geeth.jpg", "shortimage-gallery9/14.Message-from-Bade-Bhayya.jpg", "shortimage-gallery9/15.During-Function.jpg", "shortimage-gallery9/16.During-Function.jpg", "shortimage-gallery9/17.During-Function.jpg","shortimage-gallery9/18.During-Function.jpg","shortimage-gallery9/18.During-Function_bp2014.jpg", "shortimage-gallery9/19.During-Function.jpg", "shortimage-gallery9/20.During-Function.jpg", "shortimage-gallery9/21.During-Function.jpg", "shortimage-gallery9/22.During-Function.jpg","shortimage-gallery9/23.During-Function.jpg","shortimage-gallery9/23.During-Function_bp2014.jpg", "shortimage-gallery9/thumb26.jpg", "shortimage-gallery9/24.During-Function.jpg", "shortimage-gallery9/25.During-Function.jpg", "shortimage-gallery9/25.During-Function_bp2014.jpg","shortimage-gallery9/26.During-Function.jpg","shortimage-gallery9/26.During-Function_bp2014.jpg", "shortimage-gallery9/27.During-Function.jpg", "shortimage-gallery9/28.During-Function.jpg",],
+        fulls: ["bigimage-gallery9/1.Babuji-Birthday.jpg", "bigimage-gallery9/2.Programme.jpg", "bigimage-gallery9/3.Lalaji-Babuji-Kasturiji.jpg", "bigimage-gallery9/4.Satsang.jpg", "bigimage-gallery9/5.Satsang.jpg","bigimage-gallery9/6.Satsang.jpg","bigimage-gallery9/7.Satsang.jpg", "bigimage-gallery9/8.Satsang.jpg", "bigimage-gallery9/9.Satsang.jpg", "bigimage-gallery9/10.Satsang_bp2014.jpg","bigimage-gallery9/11.Satsang.jpg","bigimage-gallery9/12.Bahenji-Message-on-Sahaj-Marg-Birday-Begins.jpg","bigimage-gallery9/13.Bade-Bhayya-Geeth.jpg","bigimage-gallery9/14.Message-from-Bade-Bhayya.jpg","bigimage-gallery9/15.During-Function.jpg","bigimage-gallery9/16.During-Function.jpg", "bigimage-gallery9/17.During-Function.jpg","bigimage-gallery9/18.During-Function.jpg","bigimage-gallery9/18.During-Function_bp2014.jpg", "bigimage-gallery9/19.During-Function.jpg", "bigimage-gallery9/20.During-Function.jpg", "bigimage-gallery9/21.During-Function.jpg", "bigimage-gallery9/22.During-Function.jpg","bigimage-gallery9/23.During-Function.jpg","bigimage-gallery9/23.During-Function_bp2014.jpg", "bigimage-gallery9/thumb26.jpg", "bigimage-gallery9/24.During-Function.jpg", "bigimage-gallery9/25.During-Function.jpg", "bigimage-gallery9/25.During-Function_bp2014.jpg","bigimage-gallery9/26.During-Function.jpg","bigimage-gallery9/26.During-Function_bp2014.jpg", "bigimage-gallery9/27.During-Function.jpg", "bigimage-gallery9/28.During-Function.jpg",],
+        captions: ["Babuji-Birthday","Programme","Lalaji-Babuji-Kasturiji","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","Bahenji-Message-on-Sahaj-Marg-Birday-Begins","Bade-Bhayya-Geeth","Message-from-Bade-Bhayya","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function","During-Function"]
+       
+      }
+
+       ,
+
+      "10": {
+        title: "Babuji Birthday Celebrations - 2016",
+        thumbs: ["shortimage-gallery10/1.babubday.jpg", "shortimage-gallery10/2.babubday.jpg", "shortimage-gallery10/10.babubday.jpg", "shortimage-gallery10/4.babubday.jpg", "shortimage-gallery10/5.babubday.jpg", "shortimage-gallery10/6.babubday.jpg", "shortimage-gallery10/7.babubday.jpg", "shortimage-gallery10/8.babubday.jpg", "shortimage-gallery10/9.babubday.jpg", "shortimage-gallery10/10.babubday.jpg", "shortimage-gallery10/11.babubday.jpg", "shortimage-gallery10/12.babubday.jpg", "shortimage-gallery10/110.babubday.jpg", "shortimage-gallery10/14.During-Function.jpg", "shortimage-gallery10/15.babubday.jpg", "shortimage-gallery10/16.babubday.jpg", "shortimage-gallery10/17.babubday.jpg", "shortimage-gallery10/14.During-Function.jpg"],
+        fulls: ["bigimage-gallery10/1.babubday.jpg", "bigimage-gallery10/2.babubday.jpg", "bigimage-gallery10/10.babubday.jpg", "bigimage-gallery10/4.babubday.jpg", "bigimage-gallery10/5.babubday.jpg", "bigimage-gallery10/6.babubday.jpg", "bigimage-gallery10/7.babubday.jpg", "bigimage-gallery10/8.babubday.jpg", "bigimage-gallery10/9.babubday.jpg", "bigimage-gallery10/10.babubday.jpg", "bigimage-gallery10/11.babubday.jpg", "bigimage-gallery10/12.babubday.jpg", "bigimage-gallery10/110.babubday.jpg", "bigimage-gallery10/14.During-Function.jpg", "bigimage-gallery10/15.babubday.jpg", "bigimage-gallery10/16.babubday.jpg", "bigimage-gallery10/17.babubday.jpg", "bigimage-gallery10/14.During-Function.jpg"],
+        captions: ["babubday","babubday","babubday","babubday","babubday","babubday","babubday","babubday","babubday","babubday","babubday","babubday","babubday","During-Function","babubday","babubday","babubday"]
+       
+      }
+  
+       ,
+
+    
+
+      "11": {
+        title: "Basant Celebrations - 2016",
+        thumbs: ["shortimage-gallery11/basant2016-big-1.jpg","shortimage-gallery11/basant2016-big-10.jpg","shortimage-gallery11/basant2016-big-11.jpg","shortimage-gallery11/basant2016-big-13.jpg","shortimage-gallery11/basant2016-big-17.jpg","shortimage-gallery11/basant2016-big-19.jpg","shortimage-gallery11/basant2016-big-5.jpg","shortimage-gallery11/basant2016-big-6.jpg","shortimage-gallery11/basant2016-big-7.jpg","shortimage-gallery11/basant2016-big-8.jpg","shortimage-gallery11/basant2016-big-9.jpg"],
+        fulls: ["bigimage-gallery11/basant2016-big-1.jpg","bigimage-gallery11/basant2016-big-10.jpg","bigimage-gallery11/basant2016-big-11.jpg","bigimage-gallery11/basant2016-big-13.jpg","bigimage-gallery11/basant2016-big-17.jpg","bigimage-gallery11/basant2016-big-19.jpg","bigimage-gallery11/basant2016-big-5.jpg","bigimage-gallery11/basant2016-big-6.jpg","bigimage-gallery11/basant2016-big-7.jpg","bigimage-gallery11/basant2016-big-8.jpg","bigimage-gallery11/basant2016-big-9.jpg"],
+        captions: ["Lalaji - Babuji - Kasturiji","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function"
+]
+
+}
+     ,
+
+    
+
+      "12": {
+        title: "Saint Kasturi Birthday Celebrations – 2015",
+        thumbs: ["shortimage-gallery12/skb201502a.jpg","shortimage-gallery12/skb201508a.jpg","shortimage-gallery12/skb2015big04.jpg","shortimage-gallery12/skb2015big05.jpg","shortimage-gallery12/skb2015big06.jpg","shortimage-gallery12/skb2015big08.jpg","shortimage-gallery12/skb2015big10.jpg","shortimage-gallery12/skb2015big11.jpg","shortimage-gallery12/skb2015big12.jpg","shortimage-gallery12/skb2015big13.jpg","shortimage-gallery12/skb2015big14.jpg","shortimage-gallery12/skb2015big16.jpg","shortimage-gallery12/skb2015big18.jpg","shortimage-gallery12/skb2015big2.jpg","shortimage-gallery12/skb2015big20.jpg","shortimage-gallery12/skb2015big21a.jpg","shortimage-gallery12/skb2015big22.jpg"],
+        fulls: ["bigimage-gallery12/skb201502a.jpg","bigimage-gallery12/skb201508a.jpg","bigimage-gallery12/skb2015big04.jpg","bigimage-gallery12/skb2015big05.jpg","bigimage-gallery12/skb2015big06.jpg","bigimage-gallery12/skb2015big08.jpg","bigimage-gallery12/skb2015big10.jpg","bigimage-gallery12/skb2015big11.jpg","bigimage-gallery12/skb2015big12.jpg","bigimage-gallery12/skb2015big13.jpg","bigimage-gallery12/skb2015big14.jpg","bigimage-gallery12/skb2015big16.jpg","bigimage-gallery12/skb2015big18.jpg","bigimage-gallery12/skb2015big2.jpg","bigimage-gallery12/skb2015big20.jpg","bigimage-gallery12/skb2015big21a.jpg","bigimage-gallery12/skb2015big22.jpg"],
+        captions: ["02 F-Day-Sister B-Day Badge Rev.2 Final","02a. Lalaji - Babuji - Kasturiji","04. Function Hall","05. Satsang","06. Satsang","08. Satsang","08a. Satsang","10.Prasad Offering","11. During Function","12. During Function","13. During Function","14. During Function","16. During Function","18. During Function","20. During Function","21a. During Function","22. During Function"
+
+]
+         
+      }
+      
+       ,
+
+    
+
+      "13": {
+        title: "Founders Day – Saint Kasturi Birthday Celebrations 2017",
+        thumbs: ["shortimage-gallery13/0-Satsang.jpg","shortimage-gallery13/01-Satsang.jpeg","shortimage-gallery13/01a-Satsang.jpg","shortimage-gallery13/091-During-Satsang.jpg","shortimage-gallery13/0a-Satsang.jpg","shortimage-gallery13/1a-Satsang.jpg","shortimage-gallery13/2-During-Function.jpg","shortimage-gallery13/4-During-Function.jpg","shortimage-gallery13/5-During-Function-6.jpg","shortimage-gallery13/6-During-Function-6.jpg","shortimage-gallery13/7-During-Function-6.jpg","shortimage-gallery13/8-During-Function-6.jpg","shortimage-gallery13/8a-During-Function-3.jpg","shortimage-gallery13/8b-During-Function.jpg","shortimage-gallery13/9a-During-Function.jpg"],
+        fulls: ["bigimage-gallery13/0-Satsang.jpg","bigimage-gallery13/01-Satsang.jpeg","bigimage-gallery13/01a-Satsang.jpg","bigimage-gallery13/091-During-Satsang.jpg","bigimage-gallery13/0a-Satsang.jpg","bigimage-gallery13/1a-Satsang.jpg","bigimage-gallery13/2-During-Function.jpg","bigimage-gallery13/4-During-Function.jpg","bigimage-gallery13/5-During-Function-6.jpg","bigimage-gallery13/6-During-Function-6.jpg","bigimage-gallery13/7-During-Function-6.jpg","bigimage-gallery13/8-During-Function-6.jpg","bigimage-gallery13/8a-During-Function-3.jpg","bigimage-gallery13/8b-During-Function.jpg","bigimage-gallery13/9a-During-Function.jpg"],
+        captions: ["Satsang","Satsang","Satsang","Satsang","Satsang","Satsang","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Satsang"
+
+
+]
+         
+      }
+     ,
+
+    
+
+      "14": {
+        title: "Basant Celebrations – 2015",
+        thumbs: ["shortimage-gallery14/01.-Floder-Page-Basanth-15-Celebrations.jpg","shortimage-gallery14/02.-Programme.jpg","shortimage-gallery14/03.-Stage-Backdrop-.jpg","shortimage-gallery14/04.-Banner.jpg","shortimage-gallery14/05.Lalaji-Baubji-Kasturiji.jpg","shortimage-gallery14/06.Garlanding.jpg","shortimage-gallery14/07.Satsang.jpg","shortimage-gallery14/08.Satsang.jpg","shortimage-gallery14/09.During-Function.jpg","shortimage-gallery14/10.-During-Function.jpg","shortimage-gallery14/11.-During-Function.jpg","shortimage-gallery14/12.-During-Function.jpg","shortimage-gallery14/13.-During-Function.jpg","shortimage-gallery14/14.-During-Function.jpg","shortimage-gallery14/14.During-Function.jpg","shortimage-gallery14/15.-During-Function.jpg","shortimage-gallery14/15.During-Function.jpg","shortimage-gallery14/16.-During-Function.jpg","shortimage-gallery14/16.During-Function.jpg","shortimage-gallery14/17.-During-Function.jpg","shortimage-gallery14/17.During-Function.jpg","shortimage-gallery14/18.-During-Function.jpg","shortimage-gallery14/18.During-Function.jpg","shortimage-gallery14/19.-During-Function.jpg","shortimage-gallery14/19.During-Function.jpg","shortimage-gallery14/20.-During-Function.jpg","shortimage-gallery14/20.During-Function.jpg","shortimage-gallery14/21.-During-Function.jpg","shortimage-gallery14/21.During-Function.jpg","shortimage-gallery14/22.During-Function.jpg","shortimage-gallery14/22.During-Function1.jpg","shortimage-gallery14/23.-During-Function.jpg","shortimage-gallery14/23.During-Function.jpg","shortimage-gallery14/24.-During-Function.jpg","shortimage-gallery14/24.During-Function.jpg"],
+        fulls: ["bigimage-gallery14/01.-Floder-Page-Basanth-15-Celebrations.jpg","bigimage-gallery14/02.-Programme.jpg","bigimage-gallery14/03.-Stage-Backdrop-.jpg","bigimage-gallery14/04.-Banner.jpg","bigimage-gallery14/05.Lalaji-Baubji-Kasturiji.jpg","bigimage-gallery14/06.Garlanding.jpg","bigimage-gallery14/07.Satsang.jpg","bigimage-gallery14/08.Satsang.jpg","bigimage-gallery14/09.During-Function.jpg","bigimage-gallery14/10.-During-Function.jpg","bigimage-gallery14/11.-During-Function.jpg","bigimage-gallery14/12.-During-Function.jpg","bigimage-gallery14/13.-During-Function.jpg","bigimage-gallery14/14.-During-Function.jpg","bigimage-gallery14/14.During-Function.jpg","bigimage-gallery14/15.-During-Function.jpg","bigimage-gallery14/15.During-Function.jpg","bigimage-gallery14/16.-During-Function.jpg","bigimage-gallery14/16.During-Function.jpg","bigimage-gallery14/17.-During-Function.jpg","bigimage-gallery14/17.During-Function.jpg","bigimage-gallery14/18.-During-Function.jpg","bigimage-gallery14/18.During-Function.jpg","bigimage-gallery14/19.-During-Function.jpg","bigimage-gallery14/19.During-Function.jpg","bigimage-gallery14/20.-During-Function.jpg","bigimage-gallery14/20.During-Function.jpg","bigimage-gallery14/21.-During-Function.jpg","bigimage-gallery14/21.During-Function.jpg","bigimage-gallery14/22.During-Function.jpg","bigimage-gallery14/22.During-Function1.jpg","bigimage-gallery14/23.-During-Function.jpg","bigimage-gallery14/23.During-Function.jpg","bigimage-gallery14/24.-During-Function.jpg","bigimage-gallery14/24.During-Function.jpg"],
+        captions: ["Basant 2015 Celebrations","Programme","Stage Backdrop","Banner","Lalaji - Babuji - Kasturi","Garlanding","Satsang","Satsang","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function"
+
+
+]
+         
+      }
+
+,
+
+    
+
+      "15": {
+        title: "Founder’s Day-Saint Kasturi Birthday Celebrations 2016",
+        thumbs: ["shortimage-gallery15/1-Stage-Backgrop.jpg","shortimage-gallery15/10-During-Function.jpg","shortimage-gallery15/11-During-Function.jpg","shortimage-gallery15/13-During-Function.jpg","shortimage-gallery15/15-During-Function.jpg","shortimage-gallery15/17-During-Function.jpg","shortimage-gallery15/19-During-Function.jpg","shortimage-gallery15/2-Satsang.jpg","shortimage-gallery15/21-During-Function.jpg","shortimage-gallery15/23-During-Function.jpg","shortimage-gallery15/25-During-Function.jpg","shortimage-gallery15/27-During-Function.jpg","shortimage-gallery15/29-During-Function.jpg","shortimage-gallery15/3-Satsang.jpg","shortimage-gallery15/5-During-Function.jpg","shortimage-gallery15/7-During-Function.jpg","shortimage-gallery15/9-During-Function.jpg"],
+        fulls: ["bigimage-gallery15/1-Stage-Backgrop.jpg","bigimage-gallery15/10-During-Function.jpg","bigimage-gallery15/11-During-Function.jpg","bigimage-gallery15/13-During-Function.jpg","bigimage-gallery15/15-During-Function.jpg","bigimage-gallery15/17-During-Function.jpg","bigimage-gallery15/19-During-Function.jpg","bigimage-gallery15/2-Satsang.jpg","bigimage-gallery15/21-During-Function.jpg","bigimage-gallery15/23-During-Function.jpg","bigimage-gallery15/25-During-Function.jpg","bigimage-gallery15/27-During-Function.jpg","bigimage-gallery15/29-During-Function.jpg","bigimage-gallery15/3-Satsang.jpg","bigimage-gallery15/5-During-Function.jpg","bigimage-gallery15/7-During-Function.jpg","bigimage-gallery15/9-During-Function.jpg"],
+        captions: ["Stage Backgroup","Satsang","Satsang","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function","During Function"]
+         
+      }
+    
+      ,
+
+    
+
+      "16": {
+        title: "Basant Panchami – Celebrations – 2014",
+        thumbs: ["shortimage-gallery16/2.Programme_bp2014.jpg","shortimage-gallery16/4.Stage-Background_bp2014.jpg","shortimage-gallery16/2.Programme_bp2014.jpg","shortimage-gallery16/4.Stage-Background_bp2014.jpg","shortimage-gallery16/6.-Satsang_bp2014.jpg","shortimage-gallery16/7.Satsang_bp2014.jpg","shortimage-gallery16/11.Bade-Bhayya-Geeth_bp2014.jpg","shortimage-gallery16/15a-Mesage-from-Sister.Denis-Canada_bp2014.jpg","shortimage-gallery16/17.During-Function_bp2014.jpg","shortimage-gallery16/18.During-Function_bp2014.jpg"],
+        fulls: ["bigimage-gallery16/2.Programme_bp2014.jpg","bigimage-gallery16/4.Stage-Background_bp2014.jpg","bigimage-gallery16/2.Programme_bp2014.jpg","bigimage-gallery16/4.Stage-Background_bp2014.jpg","bigimage-gallery16/6.-Satsang_bp2014.jpg","bigimage-gallery16/7.Satsang_bp2014.jpg","bigimage-gallery16/11.Bade-Bhayya-Geeth_bp2014.jpg","bigimage-gallery16/15a-Mesage-from-Sister.Denis-Canada_bp2014.jpg","bigimage-gallery16/17.During-Function_bp2014.jpg","bigimage-gallery16/18.During-Function_bp2014.jpg"],
+        captions: ["Programme","Stage Backdrop","Lalaji - Babuji - Kasturi","Satsang","Satsang","Bade Bhayya Geeth","Message from Sister Denise - Canada","During Function","During Function"]
+         
+      }
+    
+
+
+    
+     
+    };
+
+    let index = 0;
+    function showSlide(gallery) {
+      galleryImage.src = gallery.thumbs[index];
+      fullLink.href = gallery.fulls[index];
+      caption.textContent = gallery.captions[index];
+      index = (index + 1) % gallery.thumbs.length;
+    }
+
+    if (galleries[galleryId]) {
+      const selectedGallery = galleries[galleryId];
+      galleryTitle.innerText = selectedGallery.title;
+      showSlide(selectedGallery);
+      setInterval(() => showSlide(selectedGallery), 3000);
+    } else {
+      galleryTitle.innerText = "Gallery not found!";
+    }
+  </script>
+</body>
+</html>
